@@ -1,0 +1,14 @@
+name: e1_main
+description: >
+  H1 - main comparison. Every method under identical conditions (same target trajectory per seed,
+  same dynamics, obstacles and speed limit) in both scenarios. Evaluation seeds 1000-1099.
+scenarios: [configs/scenarios/open.yaml, configs/scenarios/obstacles.yaml]
+methods: [legacy_v3_pso, oracle_pso_fixed, oracle_greedy, local_nocomm, local_share_all, local_gated]
+grid: {}
+seeds: {start: 1000, count: 100}
+analysis:
+  summary_metrics: [obs_rate_k1, obs_rate_k3, reacq_median, reacq_censored_frac, first_capture,
+                    track_err_mean, collisions_total, msgs_per_agent_step, path_per_agent_step]
+  comparisons:
+    - {by: [scenario], reference_method: local_gated,
+       metrics: [obs_rate_k1, obs_rate_k3, reacq_median, collisions_total]}

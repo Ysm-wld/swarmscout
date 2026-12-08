@@ -1,0 +1,18 @@
+name: e5_failures
+description: >
+  H5 - robustness: a fraction of agents fails permanently at step 200 (stops moving, sensing and
+  communicating). Evaluation seeds 1000-1099, both scenarios.
+scenarios: [configs/scenarios/open.yaml, configs/scenarios/obstacles.yaml]
+methods: [local_gated, local_gated_tuned, local_nocomm, oracle_pso_fixed, oracle_greedy]
+method_params:
+  local_gated_tuned: results/e4_tune/best_params.json
+overrides:
+  swarm.failure.at_step: 200
+grid:
+  swarm.failure.fraction: [0.0, 0.25, 0.5]
+seeds: {start: 1000, count: 100}
+analysis:
+  summary_metrics: [obs_rate_k1, obs_rate_k3, reacq_median, collisions_total, mean_components]
+  comparisons:
+    - {by: [scenario, method], vary: swarm.failure.fraction, reference_value: 0.0,
+       metrics: [obs_rate_k1, obs_rate_k3]}

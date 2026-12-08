@@ -1,0 +1,11 @@
+# Pinned runtime + visualization dependencies (Python 3.12, verified 2026-10-21).
+# Full transitive lock: requirements-lock.txt
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.0.6
+matplotlib==3.11.2
+PyYAML==6.0.3
+# viz extra (replays / GIFs); the simulation core does not import these
+pygame==2.6.1
+imageio==2.38.1
+pillow==13.0.0

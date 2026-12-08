@@ -1,0 +1,38 @@
+# Open arena: the original v3 environment (no obstacles), local-sensing swarm defaults.
+name: open
+arena:
+  width: 1000
+  height: 650
+  obstacles: []
+target:
+  v0: [2.2, 1.8]
+  wall_margin: 50
+  relocation_interval: 120
+  reloc_margin: 120
+  reloc_speed: 3.0
+  reloc_scale: 0.85
+  speed_scale: 1.0
+swarm:
+  n_agents: 22
+  v_max: 5.5
+  speed_clip: axis
+  radius: 5
+  init_margin: 80
+  failure: null
+sensing:
+  radius: 120
+  p_detect: 0.9
+  noise_std: 8
+  occlusion: true
+comms:
+  radius: 200
+  occlusion: true
+  p_loss: 0.0
+controller:
+  name: local_pso          # default params = the hand-set "local_gated" method (pursuit_radius 150)
+  params: {}
+run:
+  steps: 600
+  capture_radius: 50
+  k_observers: [1, 3]
+  log_trajectory: false

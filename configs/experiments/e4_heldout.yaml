@@ -1,0 +1,16 @@
+name: e4_heldout
+description: >
+  H4 - GA-tuned vs hand-set gated policy on HELD-OUT seeds 10000-10099 (disjoint from the tuning
+  seeds 0-29; the loader refuses overlap). Both scenarios.
+scenarios: [configs/scenarios/open.yaml, configs/scenarios/obstacles.yaml]
+methods: [local_gated, local_gated_tuned]
+method_params:
+  local_gated_tuned: results/e4_tune/best_params.json
+grid: {}
+seeds: {start: 10000, count: 100}
+analysis:
+  summary_metrics: [obs_rate_k1, obs_rate_k3, reacq_median, track_err_mean, collisions_total,
+                    msgs_per_agent_step, mean_pursuers]
+  comparisons:
+    - {by: [scenario], reference_method: local_gated,
+       metrics: [obs_rate_k3, obs_rate_k1, collisions_total]}

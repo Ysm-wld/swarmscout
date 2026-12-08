@@ -1,0 +1,27 @@
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# raw experiment outputs are regenerable; only summaries and final figures are committed
+results/*
+!results/summary/
+results/summary/*
+!results/summary/*.csv
+*.npz
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,7 @@
+scenario,metric,method,reference,n_pairs,mean_alt,mean_ref,mean_diff,median_diff,diff_lo,diff_hi,p,p_improve,p_holm
+open,obs_rate_k3,local_gated_tuned,local_gated,100,0.73485,0.709383,0.0254667,0.0233333,0.0042825,0.0476333,0.0448798,0.59,0.0448798
+open,obs_rate_k1,local_gated_tuned,local_gated,100,0.884867,0.891167,-0.0063,0.00166667,-0.0270837,0.0142346,0.812389,0.525,0.812389
+open,collisions_total,local_gated_tuned,local_gated,100,0.1,0.32,-0.22,0,-0.4,-0.06,0.0133347,0.45,0.0133347
+obstacles,obs_rate_k3,local_gated_tuned,local_gated,100,0.74125,0.739183,0.00206667,-0.000833333,-0.0190671,0.0232004,0.678636,0.5,0.678636
+obstacles,obs_rate_k1,local_gated_tuned,local_gated,100,0.889067,0.898267,-0.0092,0.000833333,-0.0292337,0.011,0.665891,0.515,0.665891
+obstacles,collisions_total,local_gated_tuned,local_gated,100,0.35,0.19,0.16,0,0,0.33,0.0645947,0.545,0.0645947

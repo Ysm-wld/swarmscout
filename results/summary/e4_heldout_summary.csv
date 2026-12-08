@@ -1,0 +1,5 @@
+scenario,method,n_ok,n_not_ok,obs_rate_k1_mean,obs_rate_k1_lo,obs_rate_k1_hi,obs_rate_k3_mean,obs_rate_k3_lo,obs_rate_k3_hi,reacq_median_mean,reacq_median_lo,reacq_median_hi,track_err_mean_mean,track_err_mean_lo,track_err_mean_hi,collisions_total_mean,collisions_total_lo,collisions_total_hi,msgs_per_agent_step_mean,msgs_per_agent_step_lo,msgs_per_agent_step_hi,mean_pursuers_mean,mean_pursuers_lo,mean_pursuers_hi
+open,local_gated,100,0,0.891167,0.875033,0.906617,0.709383,0.690266,0.727983,5.465,4.26488,6.78,28.0893,24.4944,32.0339,0.32,0.18,0.48,8.05776,7.72752,8.39474,8.78118,8.39162,9.16679
+open,local_gated_tuned,100,0,0.884867,0.867167,0.902167,0.73485,0.716183,0.7544,5.48,4.16488,6.96512,29.2967,25.5272,33.2819,0.1,0.04,0.17,8.95549,8.55234,9.36496,9.82628,9.37232,10.2825
+obstacles,local_gated,100,0,0.898267,0.8809,0.914884,0.739183,0.716267,0.761383,6.17,4.39,8.185,25.6864,22.4952,29.0744,0.19,0.09,0.3,7.54876,7.19386,7.90185,9.33757,8.95076,9.72536
+obstacles,local_gated_tuned,100,0,0.889067,0.873716,0.904183,0.74125,0.720782,0.761783,5.225,4.02488,6.64,27.6129,24.4909,30.8603,0.35,0.19,0.53,8.03461,7.64064,8.43315,10.0963,9.67815,10.5078

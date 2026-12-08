@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarmscout"
+version = "0.1.0"
+description = "Decentralized PSO swarm search-and-track under local sensing and limited communication: a reproducible simulation study."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Yasmin Walid" }]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.11",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+viz = ["pygame>=2.5", "imageio>=2.30", "pillow>=10.0"]
+
+[project.scripts]
+swarmscout = "swarmscout.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+exclude = ["src/swarmscout/legacy/v3_reference.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# verbatim port of the original code: keep its style so the diff against the notebook stays trivial
+"src/swarmscout/legacy/v3_reference.py" = ["NPY002", "E701", "E702", "SIM108", "SIM110"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: long-running statistical or multi-seed tests"]
+addopts = "-ra"

@@ -1,0 +1,24 @@
+# H4 - GA tuning of the gated local policy (training seeds ONLY; evaluated in e4_heldout.yaml).
+name: e4_tune
+scenarios: [configs/scenarios/open.yaml, configs/scenarios/obstacles.yaml]
+base_method: local_gated
+metric: obs_rate_k3
+train_seeds: {start: 0, count: 30}
+# Separation (sep_gain, sep_radius) is intentionally not tuned: it would trade safety for tracking.
+genes:
+  - {name: w, low: 0.30, high: 0.95}
+  - {name: c1, low: 0.0, high: 2.5}
+  - {name: c2, low: 0.0, high: 2.5}
+  - {name: pursuit_radius, low: 50, high: 600}
+  - {name: age_max, low: 5, high: 120, integer: true}
+  - {name: explore_gain, low: 0.2, high: 1.5}
+# v3 GA operators and settings (tournament k=4, uniform crossover, Gaussian mutation, 20% elitism)
+pop_size: 20
+generations: 15
+tourney_k: 4
+crossover_rate: 1.0
+mutation_rate: 0.15
+mutation_sigma_frac: 0.10
+elite_frac: 0.20
+ga_seed: 7
+seed_with_default: true

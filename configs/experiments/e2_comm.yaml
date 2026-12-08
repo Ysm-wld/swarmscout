@@ -1,0 +1,17 @@
+name: e2_comm
+description: >
+  H2/H3 - communication radius sweep for share-all vs gated pursuit, at two sensing radii
+  (D21: R_s in {60, 120}), in both scenarios. Evaluation seeds 1000-1099.
+scenarios: [configs/scenarios/open.yaml, configs/scenarios/obstacles.yaml]
+methods: [local_share_all, local_gated]
+grid:
+  comms.radius: [0, 50, 100, 200, 400, .inf]
+  sensing.radius: [60, 120]
+seeds: {start: 1000, count: 100}
+analysis:
+  summary_metrics: [obs_rate_k1, obs_rate_k3, reacq_median, reacq_censored_frac,
+                    msgs_per_agent_step, mean_components, mean_pursuers, collisions_total]
+  comparisons:
+    # each communication radius vs no communication, within scenario x sensing radius x method
+    - {by: [scenario, sensing.radius, method], vary: comms.radius, reference_value: 0,
+       metrics: [obs_rate_k1, obs_rate_k3]}
