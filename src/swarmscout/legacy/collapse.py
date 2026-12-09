@@ -1,6 +1,6 @@
 """Measure the original v3 PSO's collapse over seeds 0-99 (evidence for the regression threshold).
 
-Usage:  python scripts/measure_legacy_collapse.py [out_csv]
+Usage:  python -m swarmscout.legacy.collapse [out_csv]
 """
 
 from __future__ import annotations

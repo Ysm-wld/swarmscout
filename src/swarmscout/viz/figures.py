@@ -1,7 +1,7 @@
 """Result figures generated only from result/summary CSVs (no simulation code runs here).
 
-Colour follows the method (entity), assigned in a fixed order from a palette checked for colour-vision
-deficiency (adjacent CVD dE 9.1, normal-vision dE 19.6 on the light surface). Three
+Colour follows the method (entity), assigned in a fixed order from a palette checked for
+colour-vision deficiency (adjacent CVD dE 9.1, normal-vision dE 19.6 on the light surface). Three
 slots sit below 3:1 contrast, so every chart carries direct labels and the numbers are also in
 the summary tables.
 """

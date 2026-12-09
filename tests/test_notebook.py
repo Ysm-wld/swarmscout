@@ -11,7 +11,7 @@ NB = ROOT / "notebooks" / "results.ipynb"
 
 def test_notebook_has_no_simulation_logic():
     if not NB.exists():
-        pytest.skip("notebook not generated yet (scripts/build_notebook.py)")
+        pytest.skip("notebook not generated yet (notebooks/build_notebook.py)")
     src = "\n".join("".join(c["source"]) for c in json.loads(NB.read_text())["cells"])
     for forbidden in ("run_scenario", "Simulation(", "run_sweep", "swarmscout.sim"):
         assert forbidden not in src

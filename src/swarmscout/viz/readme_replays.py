@@ -1,7 +1,7 @@
 """Build the README replays: share-all vs gated, same seed, side by side, both scenarios.
 
 The seed is fixed in advance (the first evaluation seed, 1000) rather than picked for looks.
-Usage:  python scripts/make_replays.py [seed]
+Usage:  python -m swarmscout.viz.readme_replays [seed]
 """
 
 from __future__ import annotations

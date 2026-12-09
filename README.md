@@ -215,7 +215,7 @@ swarmscout sweep configs/experiments/e4_heldout.yaml  --workers 11   # 400 runs,
 swarmscout sweep configs/experiments/e5_failures.yaml --workers 11   # 3,000 runs, ~9 min
 swarmscout report results/e1_main results/e2_comm results/e4_heldout results/e5_failures \
     --summary-dir results/summary --figures docs/figures
-python scripts/make_replays.py        # the GIFs above (seed 1000, fixed in advance)
+python -m swarmscout.viz.readme_replays   # the GIFs above (seed 1000, fixed in advance)
 ```
 
 Tests and checks:
@@ -236,10 +236,9 @@ src/swarmscout/   world/ (arena, target) · information (sensing, radio, gossip)
                   · tuning/ga · stats · report · viz/ (figures, replays) · legacy/ · cli
 configs/          scenarios (open, obstacles) and experiments (E1, E2, E4, E5)
 tests/            pytest suite
-scripts/          replays, legacy collapse measurement, notebook builder, clean-install check
 results/summary/  summary and comparison tables (raw runs are regenerable)
 docs/             technical report, figures and GIFs
-notebooks/        results.ipynb: a read-only view of the summaries
+notebooks/        results.ipynb: a read-only view of the summaries (built by build_notebook.py)
 ```
 
 ## Limitations

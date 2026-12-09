@@ -25,7 +25,7 @@ def test_v3_collapse_is_reproduced_across_seeds():
     """The documented v3 failure mode: the swarm collapses onto itself.
 
     Threshold derived from the measured reference distribution
-    (``scripts/measure_legacy_collapse.py``, 2026-10-21): over seeds 0-99 the final spread had
+    (``python -m swarmscout.legacy.collapse``, 2026-10-21): over seeds 0-99 the final spread had
     median 2.56 px, p90 6.60 px, max 39.2 px.
     The bound of 10 px on the median leaves margin while still failing if the collapse disappears.
     """
